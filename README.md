@@ -26,15 +26,15 @@ This project demonstrates **DTO usage, validations, exception handling, JPA rela
 
 ---
 
-## 📂 Project Structure
-
+## Project Structure
+```plaintext
 EventBookingApplication/
-├── controller/ # REST API endpoints
-├── dto/ # Data Transfer Objects
-├── entity/ # JPA Entities (Event, Order, Ticket, User)
-├── repository/ # Spring Data JPA Repositories
-├── service/ # Business logic
-├── exception/ # Custom exception handling
+├── controller/         # REST API endpoints
+├── dto/                # Data Transfer Objects
+├── entity/             # JPA Entities (Event, Order, Ticket, User)
+├── repository/         # Spring Data JPA Repositories
+├── service/            # Business logic
+├── exception/          # Custom exception handling
 └── EventBookingApplication.java
 
 
@@ -47,14 +47,14 @@ EventBookingApplication/
 git clone https://github.com/yourusername/EventBookingApplication.git
 cd EventBookingApplication
 
-2️⃣ Configure MySQL Database
+## 2️⃣ Configure MySQL Database
 
 Create a database in MySQL:
 
 CREATE DATABASE eventdb;
 
 
-3️⃣ Update application.properties
+## 3️⃣ Update application.properties
 spring.datasource.url=jdbc:mysql://localhost:3306/eventdb?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
 spring.datasource.username=root
 spring.datasource.password=yourpassword
@@ -67,16 +67,16 @@ springdoc.api-docs.path=/api-docs
 springdoc.swagger-ui.path=/swagger-ui.html
 
 
-4️⃣ Install Dependencies & Run
+## 4️⃣ Install Dependencies & Run
 mvn clean install
 mvn spring-boot:run
 
 
-4️⃣ Install Dependencies & Run
+## 4️⃣ Install Dependencies & Run
 mvn clean install
 mvn spring-boot:run
 
-📌 API Endpoints
+## 📌 API Endpoints
 Method	Endpoint	Description	Request Body
 POST	/api/events	Create a new event	{ "name": "Rock Concert", "date": "2025-08-20T18:00:00", "venue": "City Hall", "price": 500.0 }
 GET	/api/events	Get all events	None
@@ -130,12 +130,12 @@ Response:
   "orderId": 1
 }
 
-🎟️ Get Ticket QR Code
+## 🎟️ Get Ticket QR Code
 
 GET /api/tickets/a1d940ad-265b-49fc-9795-4244e9d763e7/qr
 Response: PNG QR code image
 
-🏁 Check-In Ticket
+## 🏁 Check-In Ticket
 
 POST /api/tickets/a1d940ad-265b-49fc-9795-4244e9d763e7/check-in
 Response (Success):
@@ -162,7 +162,7 @@ At the event, scanning the QR sends the code to /api/tickets/{code}/check-in.
 
 If valid & unused, the ticket is marked as checked-in.
 
-🛠️ Entities
+## 🛠️ Entities
 
 User – Represents the ticket buyer.
 
@@ -172,7 +172,7 @@ Order – Links a user with an event, quantity, total amount, and status.
 
 Ticket – Each purchased seat with a unique QR code and status.
 
-📖 Swagger Documentation
+## 📖 Swagger Documentation
 
 Once the app is running, access Swagger UI at:
 
@@ -181,6 +181,6 @@ http://localhost:8080/swagger-ui.html
 
 Test all APIs directly from your browser.
 
-📜 License
+## 📜 License
 
 This project is licensed under the MIT License.
